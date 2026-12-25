@@ -1,0 +1,16 @@
+{
+  "appId": "com.emberwild.game",
+  "appName": "Emberwild",
+  "webDir": "www",
+  "backgroundColor": "#184a4c",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true
+    }
+  }
+}

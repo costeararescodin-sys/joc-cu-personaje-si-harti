@@ -1,0 +1,39 @@
+# Trimite aplicația în App Store Connect (TestFlight). Pornește doar manual, din fila Actions.
+# Are nevoie de secretele: APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY (vezi app-store/GHID.md).
+name: Send to TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: 'Version shown in the App Store', default: '1.0', required: true }
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Check the Apple keys
+        env: { ASC_PRIVATE_KEY: '${{ secrets.ASC_PRIVATE_KEY }}' }
+        run: |
+          for n in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do [ -n "${!n}" ] || { echo "::error::Missing secret $n"; exit 1; }; done
+          umask 077; printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/key.p8"
+      - run: npm ci
+      - run: npm run ios
+      - name: Archive
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGNING_ALLOWED=NO archive
+      - name: Sign and upload
+        run: |
+          O="$RUNNER_TEMP/export.plist"; plutil -create xml1 "$O"
+          plutil -insert method -string app-store-connect "$O"; plutil -insert destination -string upload "$O"
+          plutil -insert signingStyle -string automatic "$O"; plutil -insert teamID -string "$APPLE_TEAM_ID" "$O"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$O" -exportPath "$RUNNER_TEMP/out" -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"

@@ -10,11 +10,11 @@ const UPS = [['dmg', 'Sharp edge', '+15% attack'], ['hp', 'Armor', '+20 health']
 let save = { coins: 0, up: { dmg: 0, hp: 0, spd: 0, cd: 0 }, open: 0, done: {}, hero: 0, hero2: 1, duo: false, map: 0, diff: 1, mute: false };
 const load = d => { if (d && d.up) { save = { ...save, ...d, up: { ...save.up, ...d.up } }; for (const k in save.done) save.open = Math.max(save.open, Math.min(MAPS.length - 1, +k + 1)); } };
 try { load(JSON.parse(localStorage.getItem('taramul-zmeilor'))); } catch { }
-const store = () => { try { localStorage.setItem('taramul-zmeilor', JSON.stringify(save)); } catch { } };
+const store = () => { const s = JSON.stringify(save); try { localStorage.setItem('taramul-zmeilor', s); } catch { } window.onSave?.(s); }; // onSave: aplicația de iPhone
 
 /* ---------- sunet ---------- */
 let AC, step = 0, nextNote = 0;
-const wake = () => { try { AC ??= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume().catch(() => { }); } catch { } };
+const wake = () => { try { AC ??= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume().catch(() => { }); } catch { } };
 function tone(f, d, type = 'triangle', v = .12, to = f, at = 0) {
   if (!AC || save.mute || AC.state !== 'running') return;
   const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
@@ -420,7 +420,7 @@ function drawShop() {
   UPS.forEach(([k]) => $('up-' + k).onclick = () => { save.coins -= 30 * (save.up[k] + 1); save.up[k]++; SFX.apple(); store(); drawShop(); drawMenu(); });
 }
 const release = () => { hold = false; for (const K of [key, key2]) for (const k in K) K[k] = false; for (const j of [joy, joy2]) { j.id = null; j.dx = j.dy = 0; } };
-function pause() { if (mode !== 'play') return; mode = 'pause'; release(); store(); const mt = () => save.mute ? 'Turn sound on' : 'Turn sound off'; panel('Paused', duo() ? 'Player 1: W A S D, Space to attack, left Shift to dodge, E for power. Player 2: arrow keys, K or Enter to attack, L or right Shift to dodge, O for power. On a phone each player uses one half of the screen and attacks start by themselves.' : 'Move: W A S D or arrow keys. Attack: Space or click. Dodge: Shift. Power: E. On a phone, drag on the left side and tap the buttons on the right.', [['Resume', resume], [mt(), e => { save.mute = !save.mute; store(); e.target.textContent = mt(); }, 1], ...(guest() ? [['Leave room', () => leaveRoom(), 1]] : [['Restart map', () => begin(G.mi, G.hero), 1], ['Menu', toMenu, 1]])]); NET.acc = 9; }
+function pause() { if (mode !== 'play') return; mode = 'pause'; release(); store(); const mt = () => save.mute ? 'Turn sound on' : 'Turn sound off'; panel('Paused', touching() ? (duo() ? 'Each player uses one half of the screen: drag to move, tap Dodge and Power. Attacks start by themselves near enemies.' : 'Drag on the left side to move. Attack, dodge and use your power with the buttons on the right.') : duo() ? 'Player 1: W A S D, Space to attack, left Shift to dodge, E for power. Player 2: arrow keys, K or Enter to attack, L or right Shift to dodge, O for power.' : 'Move: W A S D or arrow keys. Attack: Space or click. Dodge: Shift. Power: E.', [['Resume', resume], [mt(), e => { save.mute = !save.mute; store(); e.target.textContent = mt(); }, 1], ...(guest() ? [['Leave room', () => leaveRoom(), 1]] : [['Restart map', () => begin(G.mi, G.hero), 1], ['Menu', toMenu, 1]])]); NET.acc = 9; }
 function resume() { $('veil').hidden = true; mode = 'play'; last = performance.now(); }
 function lose() { mode = 'over'; release(); store(); const c = G.coins; setTimeout(() => G && mode === 'over' && panel('You were defeated', `You keep the ${c} coins you collected. Buy an upgrade and try again.`, [['Try again', () => begin(G.mi, G.hero)], ['Menu', toMenu, 1]], true), 700); }
 function reward(mi, t) { const old = save.done[mi], best = !old || t < old; if (best) save.done[mi] = t; if (mi <= save.open) save.open = Math.max(save.open, Math.min(MAPS.length - 1, mi + 1)); store(); return { old, best }; }
