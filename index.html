@@ -69,7 +69,8 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 #shop{width:100%;display:grid;gap:8px;text-align:left}#shop button{text-align:left;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:#fff3df18;border-radius:10px;padding:8px 14px}#shop button[disabled]{opacity:.5;cursor:default}#shop small{display:block;font-size:14px;font-weight:500}
 .pips{display:flex;gap:2px}.pips i{width:6px;height:16px;border-radius:3px;background:#fff3df2e}.pips .on{background:var(--gold)}.cost{display:flex;gap:6px;align-items:center;min-width:52px}
 @media(max-width:560px){#heroes canvas{height:150px}#heroes button{padding-bottom:2px}}
-#bfriends{margin-left:auto;background:var(--cream);color:var(--ink);border-radius:10px;padding:0 16px}
+h1{margin-right:auto}#bmusic{width:46px;height:44px;border-radius:10px;background:var(--panel);padding:0;display:grid;place-items:center;flex:none}#bmusic[aria-pressed=true] .off{display:none}#bmusic[aria-pressed=false]{color:#fff3dfb0}
+#bfriends{background:var(--cream);color:var(--ink);border-radius:10px;padding:0 16px}
 #party{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#2a1220d9;border-radius:12px;padding:8px 12px}#party .alt{margin-left:auto}.code{font-size:20px;color:var(--gold)}
 .tag{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border-radius:10px;padding:0 12px;font-weight:700}.tag:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}.tag[aria-pressed=true]{background:var(--cream);color:var(--ink)}.tag[aria-pressed=true]:before{box-shadow:0 0 0 2px var(--ink)}
 #play[disabled],.acts [disabled],#bjoin[disabled]{opacity:.55;cursor:default}
@@ -82,7 +83,7 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 @media(max-width:480px){#mini{width:92px;height:68px}}
 </style></head><body>
 <main id="menu"><canvas id="back"></canvas><div class="wrap">
-<header><h1>Emberwild</h1><button id="bfriends">Play with friends</button><div class="purse"><i class="coin"></i><span id="coins0">0</span></div></header><div id="party" hidden></div>
+<header><h1>Emberwild</h1><button id="bfriends">Play with friends</button><button id="bmusic" aria-label="Turn music off" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M8 3.6 19 1.4v13.2h-2.3V7L10.3 8.3v8.9H8z"/><ellipse cx="6.9" cy="17.2" rx="3.7" ry="2.9"/><ellipse cx="15.6" cy="14.8" rx="3.7" ry="2.9"/><path class="off" d="M2 1.2 21 20.4 19.6 21.6.8 2.6z" stroke="#2a1220" stroke-width="1.4"/></svg></button><div class="purse"><i class="coin"></i><span id="coins0">0</span></div></header><div id="party" hidden></div>
 <div class="strip"><button id="hprev" aria-label="Previous hero">&#8249;</button><div id="heroes" role="group" aria-label="Choose a hero"></div><button id="hnext" aria-label="Next hero">&#8250;</button></div>
 <div class="deck"><div class="stitch"></div><div class="in">
 <div><h2 id="hname" style="font-size:30px"></h2><p id="htext"></p><div id="stats"></div></div>
@@ -101,5 +102,5 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 <div class="hud" id="duo"><button id="q1d"><i></i><span>Dodge</span></button><button id="q1s"><i></i><span>Power</span></button><button id="q2d"><i></i><span>Dodge</span></button><button id="q2s"><i></i><span>Power</span></button></div>
 </section>
 <div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true"><div class="stitch"></div><div><h2 id="vt"></h2><p id="vp"></p><form id="join" hidden><label for="codein">Have a code?</label><input id="codein" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button class="alt" id="bjoin">Join room</button></form><div id="shop"></div><div class="acts" id="va"></div></div></div></div>
-<script src="art.js"></script><script src="world.js"></script><script src="net.js"></script><script src="game.js"></script>
+<script src="art.js"></script><script src="world.js"></script><script src="music.js"></script><script src="net.js"></script><script src="game.js"></script>
 </body></html>
