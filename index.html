@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ro"><head><meta charset="utf-8">
-<title>Tărâmul Zmeilor</title>
-<meta name="claude:search" content="Joc de acțiune și aventură văzut de sus, în română, inspirat din basme. Alegi unul dintre patru eroi, explorezi patru hărți, strângi mere de aur, învingi căpetenii și cumperi îmbunătățiri. Merge cu tastatura, mouse-ul sau pe ecran tactil. Desen colorat de poveste. Action RPG, top-down adventure, dungeon crawler.">
+<html lang="en"><head><meta charset="utf-8">
+<title>Emberwild</title>
+<meta name="claude:search" content="A top-down action adventure game. Pick one of six invented heroes, explore six maps, collect golden apples, beat a boss on each map and buy upgrades. Play with keyboard and mouse or touch. Colorful storybook drawing style. Action RPG, dungeon crawler.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@700&display=swap">
 <style>
@@ -23,9 +23,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 .purse{background:var(--panel);border-radius:10px;padding:6px 12px;font-weight:800;white-space:nowrap;display:flex;gap:8px;align-items:center}
 .coin{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:inset -3px -2px 0 #d8932f;flex:none;display:inline-block}
-#heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:auto;align-items:end}
+#heroes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:auto;align-items:end}
 #heroes button{background:none;padding:0 0 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:14px;line-height:1.1;text-shadow:0 1px 3px #000a}
-#heroes canvas{width:100%;height:clamp(140px,30vh,270px)}
+#heroes canvas{width:100%;height:clamp(120px,28vh,270px)}
 #heroes b{font-size:clamp(14px,2.2vw,20px);min-height:2.2em;display:flex;align-items:center;padding:0 2px}
 #heroes [aria-pressed=true]{background:linear-gradient(#fff0,#fff3df38)}
 #heroes [aria-pressed=true] b{color:var(--gold)}
@@ -33,9 +33,9 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 .in{padding:14px 16px 0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 #stats{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin-top:8px;font-size:15px}
 #stats i{height:9px;border-radius:5px;background:#fff3df22;overflow:hidden}#stats i:before{content:"";display:block;height:100%;width:var(--v);background:var(--gold)}
-#maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #maps button{position:relative;padding:0;background:#0004;border-radius:10px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
-#maps canvas{width:100%;height:84px;display:block}
+#maps canvas{width:100%;height:58px;display:block}
 #maps span{padding:6px 8px 8px;font-size:15px;line-height:1.15}#maps small{display:block;font-size:13px;font-weight:500;color:#fff3dfcc;margin-top:2px}
 #maps [aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}#maps [disabled]{cursor:default}#maps [disabled] canvas{filter:grayscale(1) brightness(.45)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
@@ -65,25 +65,26 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 .card h2{font-size:40px}.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #shop{width:100%;display:grid;gap:8px;text-align:left}#shop button{text-align:left;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:#fff3df18;border-radius:10px;padding:8px 14px}#shop button[disabled]{opacity:.5;cursor:default}#shop small{display:block;font-size:14px;font-weight:500}
 .pips{display:flex;gap:4px}.pips i{width:9px;height:16px;border-radius:3px;background:#fff3df2e}.pips .on{background:var(--gold)}.cost{display:flex;gap:6px;align-items:center;min-width:52px}
+@media(max-width:560px){#heroes{grid-template-columns:repeat(3,minmax(0,1fr))}#heroes canvas{height:112px}#heroes button{padding-bottom:2px}}
 @media(max-height:560px){.deck .go{position:sticky;bottom:0;background:var(--panel);padding:8px 0}#heroes canvas{height:120px}}
 @media(max-width:480px){#mini{width:92px;height:68px}}
 </style></head><body>
 <main id="menu"><canvas id="back"></canvas><div class="wrap">
-<header><h1>Tărâmul Zmeilor</h1><div class="purse"><i class="coin"></i><span id="coins0">0</span></div></header>
-<div id="heroes" role="group" aria-label="Alege eroul"></div>
+<header><h1>Emberwild</h1><div class="purse"><i class="coin"></i><span id="coins0">0</span></div></header>
+<div id="heroes" role="group" aria-label="Choose a hero"></div>
 <div class="deck"><div class="stitch"></div><div class="in">
 <div><h2 id="hname" style="font-size:30px"></h2><p id="htext"></p><div id="stats"></div></div>
-<div id="maps" role="group" aria-label="Alege harta"></div></div>
-<div class="row go" style="padding-left:16px;padding-right:16px"><div class="seg" id="diff" role="group" aria-label="Dificultate"></div>
-<button class="alt" id="bshop">Fierărie</button><button class="big" id="play">Joacă</button></div></div>
+<div id="maps" role="group" aria-label="Choose a map"></div></div>
+<div class="row go" style="padding-left:16px;padding-right:16px"><div class="seg" id="diff" role="group" aria-label="Difficulty"></div>
+<button class="alt" id="bshop">Upgrades</button><button class="big" id="play">Play</button></div></div>
 </div></main>
 <section id="game" hidden><canvas id="cv"></canvas>
 <div class="hud" id="tl"><div class="bar"><i id="hp"></i><b id="hpt"></b></div><p><span><i class="apple"></i><span id="apples"></span></span><span><i class="coin"></i><span id="coins"></span></span></p></div>
-<div class="hud" id="tr"><canvas id="mini" width="184" height="136"></canvas><button id="bpause" aria-label="Pauză"><svg width="20" height="20"><path d="M3 2h5v16H3zM12 2h5v16h-5z" fill="#fff3df"/></svg></button></div>
+<div class="hud" id="tr"><canvas id="mini" width="184" height="136"></canvas><button id="bpause" aria-label="Pause"><svg width="20" height="20"><path d="M3 2h5v16H3zM12 2h5v16h-5z" fill="#fff3df"/></svg></button></div>
 <div class="hud" id="say" role="status"></div>
 <div class="hud" id="bb" hidden><span id="bname"></span><div class="bar"><i id="bhp"></i></div></div>
-<div class="hud" id="keys"><div><b>Spațiu</b> atac</div><div><i id="kd"></i><b>Shift</b> eschivă</div><div><i id="ks"></i><b>E</b> <span id="sname"></span></div></div>
-<div class="hud" id="pads"><button id="pd"><i></i><span>Eschivă</span></button><button id="ps"><i></i><span>Putere</span></button><button id="pa"><span style="font-size:18px">Atac</span></button></div>
+<div class="hud" id="keys"><div><b>Space</b> attack</div><div><i id="kd"></i><b>Shift</b> dodge</div><div><i id="ks"></i><b>E</b> <span id="sname"></span></div></div>
+<div class="hud" id="pads"><button id="pd"><i></i><span>Dodge</span></button><button id="ps"><i></i><span>Power</span></button><button id="pa"><span style="font-size:18px">Attack</span></button></div>
 </section>
 <div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true"><div class="stitch"></div><div><h2 id="vt"></h2><p id="vp"></p><div id="shop"></div><div class="acts" id="va"></div></div></div></div>
 <script src="art.js"></script><script src="game.js"></script>
