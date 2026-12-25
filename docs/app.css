@@ -1,0 +1,12 @@
+/* doar în aplicație: marginile sigure ale iPhone-ului (notch, bara de jos) */
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+.wrap{padding-top:calc(18px + var(--st));padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr))}
+.deck{padding-bottom:0}.deck .go{padding-bottom:max(12px,var(--sb))}
+#tl{left:calc(12px + var(--sl));top:calc(12px + var(--st))}#tr{right:calc(12px + var(--sr));top:calc(12px + var(--st))}
+#bb{top:calc(14px + var(--st))}@media(max-width:600px){#bb{top:calc(112px + var(--st))}}
+#pads{right:calc(16px + var(--sr));bottom:calc(20px + var(--sb))}
+#keys{left:calc(16px + var(--sl));bottom:calc(16px + var(--sb))}#keys2{right:calc(16px + var(--sr));bottom:calc(16px + var(--sb))}
+#duo{inset:0 var(--sr) var(--sb) var(--sl)}
+.veil{padding:max(16px,var(--st)) max(16px,var(--sr)) max(16px,var(--sb)) max(16px,var(--sl))}
+@media(orientation:landscape) and (max-width:1000px){#tl{width:22vw}#bb{width:30vw}}

@@ -6,6 +6,7 @@
   "description": "Emberwild, a top-down action adventure game. Web page and iPhone/iPad app.",
   "scripts": {
     "www": "node app/build.mjs",
+    "web": "node app/web.mjs",
     "ios": "npm run www && cap sync ios"
   },
   "dependencies": {
