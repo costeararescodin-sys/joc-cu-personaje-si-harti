@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Emberwild</title>
-<meta name="claude:search" content="A top-down action adventure game. Pick one of 21 invented heroes, explore 36 maps across six worlds, collect golden apples, beat a boss on each map and buy upgrades. Play with keyboard and mouse or touch. Colorful storybook drawing style. Action RPG, dungeon crawler.">
+<meta name="claude:search" content="A top-down action adventure game. Pick one of 21 invented heroes, explore 36 maps across six worlds, collect golden apples, beat a boss on each map and buy upgrades. Play alone, with a friend on one screen, or online with friends using a room code. Works with keyboard and mouse or touch. Colorful storybook drawing style. Action RPG, dungeon crawler.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@700&display=swap">
 <style>
@@ -42,7 +42,8 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 #maps [aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}#maps [disabled]{cursor:default}#maps [disabled] canvas{filter:grayscale(1) brightness(.45)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
 .seg{display:flex;background:#0005;border-radius:10px;padding:3px}.seg button{background:none;padding:0 13px;min-height:44px;border-radius:8px}.seg [aria-pressed=true]{background:var(--cream);color:var(--ink)}
-@media(max-width:760px){.in{grid-template-columns:minmax(0,1fr)}#maps{grid-template-columns:repeat(2,minmax(0,1fr))}#maps canvas{height:64px}.deck .go{position:sticky;bottom:0;background:var(--panel);padding:8px 0}.go .big{flex:1}}
+.deck .go{position:sticky;bottom:0;background:var(--panel);padding-top:8px;padding-bottom:8px}
+@media(max-width:760px){.in{grid-template-columns:minmax(0,1fr)}#maps{grid-template-columns:repeat(2,minmax(0,1fr))}#maps canvas{height:64px}.go .big{flex:1}}
 #game{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #game:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 55%,#0d0512a6)}
@@ -68,11 +69,20 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 #shop{width:100%;display:grid;gap:8px;text-align:left}#shop button{text-align:left;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:#fff3df18;border-radius:10px;padding:8px 14px}#shop button[disabled]{opacity:.5;cursor:default}#shop small{display:block;font-size:14px;font-weight:500}
 .pips{display:flex;gap:2px}.pips i{width:6px;height:16px;border-radius:3px;background:#fff3df2e}.pips .on{background:var(--gold)}.cost{display:flex;gap:6px;align-items:center;min-width:52px}
 @media(max-width:560px){#heroes canvas{height:150px}#heroes button{padding-bottom:2px}}
-@media(max-height:560px){.deck .go{position:sticky;bottom:0;background:var(--panel);padding:8px 0}#heroes canvas{height:120px}}
+#bfriends{margin-left:auto;background:var(--cream);color:var(--ink);border-radius:10px;padding:0 16px}
+#party{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#2a1220d9;border-radius:12px;padding:8px 12px}#party .alt{margin-left:auto}.code{font-size:20px;color:var(--gold)}
+.tag{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border-radius:10px;padding:0 12px;font-weight:700}.tag:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}.tag[aria-pressed=true]{background:var(--cream);color:var(--ink)}.tag[aria-pressed=true]:before{box-shadow:0 0 0 2px var(--ink)}
+#play[disabled],.acts [disabled],#bjoin[disabled]{opacity:.55;cursor:default}
+#join{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-weight:700}#codein{width:112px;height:46px;border-radius:10px;border:2px solid #fff3df80;background:#0005;color:var(--cream);font:800 22px "Alegreya Sans",system-ui,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.12em}#codein:focus-visible{outline:3px solid var(--gold)}
+#mates{display:grid;gap:5px;margin-top:8px;width:78%}#mates .bar{height:18px;box-shadow:-4px 0 0 var(--c)}#mates .bar i{background:#a82a3c}#mates .bar b{font-size:13px;line-height:18px;overflow:hidden;white-space:nowrap}
+#keys2{right:16px;bottom:16px;display:none;gap:8px}.duo #keys2{display:flex}.duo.touch #keys2,.duo.touch #pads{display:none}#keys2 div{background:#1b0a14d9;border-radius:9px;padding:6px 12px;font-size:15px;position:relative;overflow:hidden}#keys2 b{color:var(--c,#6ff0ff)}#keys2 i{position:absolute;inset:0 auto 0 0;background:#000a;width:0}
+#duo{inset:0;display:none}.duo.touch #duo{display:block}#duo button{position:absolute;pointer-events:auto;width:64px;height:64px;border-radius:50%;background:#2a1220d9;border:3px solid var(--cream);touch-action:none;padding:0;font-size:14px;overflow:hidden}#duo i{position:absolute;left:0;right:0;bottom:0;background:#000a;height:0}#duo span{position:relative}#q1d{left:14px;bottom:92px}#q1s{left:14px;bottom:18px}#q2d,#q2s{border-color:#6ff0ff!important;right:14px}#q2d{bottom:92px}#q2s{bottom:18px}
+@media(max-width:560px){header{flex-wrap:wrap}#bfriends{order:3;width:100%}.duo #keys2,.duo #keys{display:none}}
+@media(max-height:560px){#heroes canvas{height:120px}}
 @media(max-width:480px){#mini{width:92px;height:68px}}
 </style></head><body>
 <main id="menu"><canvas id="back"></canvas><div class="wrap">
-<header><h1>Emberwild</h1><div class="purse"><i class="coin"></i><span id="coins0">0</span></div></header>
+<header><h1>Emberwild</h1><button id="bfriends">Play with friends</button><div class="purse"><i class="coin"></i><span id="coins0">0</span></div></header><div id="party" hidden></div>
 <div class="strip"><button id="hprev" aria-label="Previous hero">&#8249;</button><div id="heroes" role="group" aria-label="Choose a hero"></div><button id="hnext" aria-label="Next hero">&#8250;</button></div>
 <div class="deck"><div class="stitch"></div><div class="in">
 <div><h2 id="hname" style="font-size:30px"></h2><p id="htext"></p><div id="stats"></div></div>
@@ -81,13 +91,15 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 <button class="alt" id="bshop">Upgrades</button><button class="big" id="play">Play</button></div></div>
 </div></main>
 <section id="game" hidden><canvas id="cv"></canvas>
-<div class="hud" id="tl"><div class="bar"><i id="hp"></i><b id="hpt"></b></div><p><span><i class="apple"></i><span id="apples"></span></span><span><i class="coin"></i><span id="coins"></span></span></p></div>
+<div class="hud" id="tl"><div class="bar"><i id="hp"></i><b id="hpt"></b></div><p><span><i class="apple"></i><span id="apples"></span></span><span><i class="coin"></i><span id="coins"></span></span></p><div id="mates"></div></div>
 <div class="hud" id="tr"><canvas id="mini" width="184" height="136"></canvas><button id="bpause" aria-label="Pause"><svg width="20" height="20"><path d="M3 2h5v16H3zM12 2h5v16h-5z" fill="#fff3df"/></svg></button></div>
 <div class="hud" id="say" role="status"></div>
 <div class="hud" id="bb" hidden><span id="bname"></span><div class="bar"><i id="bhp"></i></div></div>
 <div class="hud" id="keys"><div><b>Space</b> attack</div><div><i id="kd"></i><b>Shift</b> dodge</div><div><i id="ks"></i><b>E</b> <span id="sname"></span></div></div>
+<div class="hud" id="keys2"><div><b>K</b> attack</div><div><i id="kd2"></i><b>L</b> dodge</div><div><i id="ks2"></i><b>O</b> <span id="sname2"></span></div></div>
 <div class="hud" id="pads"><button id="pd"><i></i><span>Dodge</span></button><button id="ps"><i></i><span>Power</span></button><button id="pa"><span style="font-size:18px">Attack</span></button></div>
+<div class="hud" id="duo"><button id="q1d"><i></i><span>Dodge</span></button><button id="q1s"><i></i><span>Power</span></button><button id="q2d"><i></i><span>Dodge</span></button><button id="q2s"><i></i><span>Power</span></button></div>
 </section>
-<div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true"><div class="stitch"></div><div><h2 id="vt"></h2><p id="vp"></p><div id="shop"></div><div class="acts" id="va"></div></div></div></div>
-<script src="art.js"></script><script src="world.js"></script><script src="game.js"></script>
+<div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true"><div class="stitch"></div><div><h2 id="vt"></h2><p id="vp"></p><form id="join" hidden><label for="codein">Have a code?</label><input id="codein" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button class="alt" id="bjoin">Join room</button></form><div id="shop"></div><div class="acts" id="va"></div></div></div></div>
+<script src="art.js"></script><script src="world.js"></script><script src="net.js"></script><script src="game.js"></script>
 </body></html>
