@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Emberwild</title>
-<meta name="claude:search" content="A top-down action adventure game. Pick one of six invented heroes, explore six maps, collect golden apples, beat a boss on each map and buy upgrades. Play with keyboard and mouse or touch. Colorful storybook drawing style. Action RPG, dungeon crawler.">
+<meta name="claude:search" content="A top-down action adventure game. Pick one of 21 invented heroes, explore 36 maps across six worlds, collect golden apples, beat a boss on each map and buy upgrades. Play with keyboard and mouse or touch. Colorful storybook drawing style. Action RPG, dungeon crawler.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@700&display=swap">
 <style>
@@ -23,8 +23,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 .purse{background:var(--panel);border-radius:10px;padding:6px 12px;font-weight:800;white-space:nowrap;display:flex;gap:8px;align-items:center}
 .coin{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:inset -3px -2px 0 #d8932f;flex:none;display:inline-block}
-#heroes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:auto;align-items:end}
-#heroes button{background:none;padding:0 0 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:14px;line-height:1.1;text-shadow:0 1px 3px #000a}
+.strip{margin:auto -16px 0;position:relative}#heroes{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 40px;align-items:end}#heroes::-webkit-scrollbar{display:none}
+#hprev,#hnext{position:absolute;z-index:2;top:38%;width:44px;height:52px;border-radius:10px;background:#2a1220d0;font-size:32px;line-height:1;padding:0 0 6px}#hprev{left:6px}#hnext{right:6px}
+.wnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:18px}.wnav button{width:52px;border-radius:10px;background:#fff3df22;font-size:28px;line-height:1;padding:0 0 5px}.wnav button[disabled]{opacity:.3}
+#heroes button{flex:0 0 clamp(112px,15%,172px);background:none;padding:0 0 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:14px;line-height:1.1;text-shadow:0 1px 3px #000a}
 #heroes canvas{width:100%;height:clamp(120px,28vh,270px)}
 #heroes b{font-size:clamp(14px,2.2vw,20px);min-height:2.2em;display:flex;align-items:center;padding:0 2px}
 #heroes [aria-pressed=true]{background:linear-gradient(#fff0,#fff3df38)}
@@ -64,17 +66,17 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 .card{width:min(560px,100%);background:var(--panel);border-radius:14px;overflow:hidden;text-align:center}.card>div:last-child{padding:22px 20px;display:grid;gap:14px;justify-items:center}
 .card h2{font-size:40px}.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #shop{width:100%;display:grid;gap:8px;text-align:left}#shop button{text-align:left;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:#fff3df18;border-radius:10px;padding:8px 14px}#shop button[disabled]{opacity:.5;cursor:default}#shop small{display:block;font-size:14px;font-weight:500}
-.pips{display:flex;gap:4px}.pips i{width:9px;height:16px;border-radius:3px;background:#fff3df2e}.pips .on{background:var(--gold)}.cost{display:flex;gap:6px;align-items:center;min-width:52px}
-@media(max-width:560px){#heroes{grid-template-columns:repeat(3,minmax(0,1fr))}#heroes canvas{height:112px}#heroes button{padding-bottom:2px}}
+.pips{display:flex;gap:2px}.pips i{width:6px;height:16px;border-radius:3px;background:#fff3df2e}.pips .on{background:var(--gold)}.cost{display:flex;gap:6px;align-items:center;min-width:52px}
+@media(max-width:560px){#heroes canvas{height:150px}#heroes button{padding-bottom:2px}}
 @media(max-height:560px){.deck .go{position:sticky;bottom:0;background:var(--panel);padding:8px 0}#heroes canvas{height:120px}}
 @media(max-width:480px){#mini{width:92px;height:68px}}
 </style></head><body>
 <main id="menu"><canvas id="back"></canvas><div class="wrap">
 <header><h1>Emberwild</h1><div class="purse"><i class="coin"></i><span id="coins0">0</span></div></header>
-<div id="heroes" role="group" aria-label="Choose a hero"></div>
+<div class="strip"><button id="hprev" aria-label="Previous hero">&#8249;</button><div id="heroes" role="group" aria-label="Choose a hero"></div><button id="hnext" aria-label="Next hero">&#8250;</button></div>
 <div class="deck"><div class="stitch"></div><div class="in">
 <div><h2 id="hname" style="font-size:30px"></h2><p id="htext"></p><div id="stats"></div></div>
-<div id="maps" role="group" aria-label="Choose a map"></div></div>
+<div><div class="wnav"><button id="wprev" aria-label="Previous world">&#8249;</button><b id="wname"></b><button id="wnext" aria-label="Next world">&#8250;</button></div><div id="maps" role="group" aria-label="Choose a map"></div></div></div>
 <div class="row go" style="padding-left:16px;padding-right:16px"><div class="seg" id="diff" role="group" aria-label="Difficulty"></div>
 <button class="alt" id="bshop">Upgrades</button><button class="big" id="play">Play</button></div></div>
 </div></main>
@@ -87,5 +89,5 @@ h1{font-size:clamp(38px,7vw,60px);text-shadow:0 3px 0 #0006}
 <div class="hud" id="pads"><button id="pd"><i></i><span>Dodge</span></button><button id="ps"><i></i><span>Power</span></button><button id="pa"><span style="font-size:18px">Attack</span></button></div>
 </section>
 <div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true"><div class="stitch"></div><div><h2 id="vt"></h2><p id="vp"></p><div id="shop"></div><div class="acts" id="va"></div></div></div></div>
-<script src="art.js"></script><script src="game.js"></script>
+<script src="art.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>
