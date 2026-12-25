@@ -338,7 +338,7 @@ function hud() {
 }
 
 /* ---------- desen ---------- */
-function resize() { dpr = Math.min(2, devicePixelRatio || 1); vw = innerWidth; vh = innerHeight; cv.width = vw * dpr; cv.height = vh * dpr; cam.b = cam.s = clamp(Math.sqrt(vw * vh / (15 * 9.5 * T * T)), .85, 2.2); menuArt(); }
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); vw = innerWidth; vh = window.fullH || innerHeight; cv.width = vw * dpr; cv.height = vh * dpr; cam.b = cam.s = clamp(Math.sqrt(vw * vh / (15 * 9.5 * T * T)), .85, 2.2); menuArt(); }
 function wallBlock(c, x, y, i) { const below = G.M.g[i + W], K = G.m.wall || ['#4a3943', '#5a4751', '#66525b', '#35262f', '#4d3a45']; box(c, x, y - 26, T, T, 0, K[0]); c.fillStyle = K[1]; c.fillRect(x + 2, y - 24, 44, 44); c.fillStyle = K[2]; c.fillRect(x + 6, y - 20, 34, 12);
   if (below !== SOLID) { c.fillStyle = K[3]; c.fillRect(x, y + 22, T, 26); c.fillStyle = K[4]; for (let r = 0; r < 2; r++) for (let k = 0; k < 2; k++) c.fillRect(x + 1 + k * 24 - (r && k ? 10 : 0), y + 23 + r * 13, r && !k ? 12 : 22, 11); if (i % 5 === 0) { const f = Math.sin(G.t * 11 + i) * 1.5; ell(c, x + 24, y + 26, 26, 24, 'rgba(255,160,60,.14)'); line(c, [[x + 24, y + 40], [x + 24, y + 30]], '#2a1a16', 4); ell(c, x + 24, y + 24, 5, 8 + f, '#ff8a2e'); ell(c, x + 24, y + 26, 2.6, 4.5 + f, '#ffe08a'); } } }
 function drawActor(c, e, fn, sc = 1) { ell(c, e.x, e.y + 8, e.r * 1.15, e.r * .45, 'rgba(15,5,20,.3)'); c.save(); c.translate(e.x, e.y + 8); c.scale(e.face * sc, sc); if (e.hurt > 0) { c.translate(Math.sin(e.t * 90) * 2, 0); c.globalAlpha = .6; } fn(); c.restore(); }

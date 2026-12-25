@@ -10,3 +10,6 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 #duo{inset:0 var(--sr) var(--sb) var(--sl)}
 .veil{padding:max(16px,var(--st)) max(16px,var(--sr)) max(16px,var(--sb)) max(16px,var(--sl))}
 @media(orientation:landscape) and (max-width:1000px){#tl{width:22vw}#bb{width:30vw}}
+/* iPhone, din iconiță: pagina primește un ecran mai scurt decât cel real, deci jocul se întinde singur până jos (vezi app.js) */
+html.full,.full body{height:var(--full)}.full #menu,.full #back,.full #game,.full .veil{bottom:auto;height:var(--full)}
+@media(max-width:430px){.deck .go{flex-wrap:nowrap;gap:8px}.go .seg button{padding:0 9px}.go .alt{padding:8px 10px}.go .big{padding:10px 8px}#heroes canvas{height:128px}}
