@@ -22,7 +22,7 @@ function blocked(p, i) {
   if ((i === 4 || i === 7) && !as(p, () => near(400))) return 'No enemy near'; return '';
 }
 function useItem(p, i) {
-  if (!ITEMS[i] || p.down || blocked(p, i)) return; p.bag[i]--; keepBag(p);
+  if (i === 8) return toggleLamp(p); if (!ITEMS[i] || p.down || blocked(p, i)) return; p.bag[i]--; keepBag(p);
   as(p, () => {
     if (i < 2) { const v = Math.min(p.max - p.hp, Math.round(p.max * (i ? .6 : .25))); p.hp += v; num(p.x, p.y, '+' + Math.ceil(v), '#9be36a'); bits(p.x, p.y, '#9be36a', 14); SFX.heal(); }
     if (i === 2) { p.regen = 10; SFX.heal(); } if (i === 5) { p.sharp = 15; SFX.power(); } if (i === 6) { p.iron = 15; SFX.power(); }
@@ -37,12 +37,8 @@ function takeItem(p, it) { if (p.bag[it] >= BAGMAX) return false; p.bag[it]++; k
 /* ---------- desene ---------- */
 const LEATHER = ['#a5622f', '#8a4f28', '#6b3a1d'];
 HEROES.forEach(h => { h.look.bag = h.look.trim || '#e0a93a'; });
-// rucsacul din spate; z = 0: se vede din spatele corpului, 1: bretele, 2: eroul e cu spatele
-function wornBag(c, o, z) {
-  if (z === 0) { box(c, -20, -34, 15, 20, 6, LEATHER[1]); box(c, -21, -27, 8, 11, 3, LEATHER[0]); box(c, -20, -35, 14, 9, 5, o.bag); box(c, -17.5, -28, 3, 4.5, 1, '#ffe9b0'); box(c, -19, -39, 12, 5, 2.5, '#e6d3a8'); }
-  if (z === 1) { line(c, [[-6, -32], [-7.5, -20]], LEATHER[2], 2.4); line(c, [[6.5, -32], [7.5, -20]], LEATHER[2], 2.4); }
-  if (z === 2) { box(c, -9, -39, 18, 6, 3, '#e6d3a8'); box(c, -10.5, -34, 21, 21, 6, LEATHER[1]); box(c, -7, -24, 14, 9, 3, LEATHER[0]); box(c, -10.5, -35, 21, 11, 6, o.bag); box(c, -1.8, -27, 3.6, 5.5, 1, '#ffe9b0'); }
-}
+// iconița de pe buton
+function bagIcon(c, o) { box(c, -9, -39, 18, 6, 3, '#e6d3a8'); box(c, -10.5, -34, 21, 21, 6, LEATHER[1]); box(c, -7, -24, 14, 9, 3, LEATHER[0]); box(c, -10.5, -35, 21, 11, 6, o.bag); box(c, -1.8, -27, 3.6, 5.5, 1, '#ffe9b0'); }
 
 /* ---------- materiale realiste: textură, lumină din stânga-sus, umbre ---------- */
 const TEX = {}, tone2 = (col, l) => shift(col, 0, l), px = (n, f) => { const cv = document.createElement('canvas'); cv.width = cv.height = n; const c = cv.getContext('2d'), d = c.createImageData(n, n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = clamp(f(x, y), 0, 255), i = (y * n + x) * 4; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); return cv; };
@@ -118,7 +114,7 @@ function drawCover(cv, look) {
   for (const x of [22, 78]) { const Y = H * .6; c.save(); drop(c, 2.4, 1.2, .7); paint(c, rr(x - 5, 1, 10, Y + 14, [0, 0, 5, 5]), '#2e1609'); c.restore(); skin(c, rr(x - 5, 1, 10, Y + 14, [0, 0, 5, 5]), '#4e2a14', 'leather', tz * .8); paint(c, rr(x - 5, 1, 10, Y + 14, [0, 0, 5, 5]), lin(c, x - 5, 0, x + 5, 0, ['rgba(0,0,0,.5)', 'rgba(255,215,170,.24)', 'rgba(0,0,0,.02)', 'rgba(0,0,0,.5)'])); for (const s of [-3.4, 3.4]) stitch(c, [[x + s, 4], [x + s, Y - 5]], .3); for (let i = 0; i < 3; i++) paint(c, oval(x, Y + 5 + i * 3.2, .8, .8), '#120603');
     c.save(); drop(c, 1.8, 1, .8); c.lineWidth = 2.6; c.strokeStyle = metal(c, x - 8, Y - 8, x + 8, Y + 5); c.beginPath(); c.roundRect(x - 7.4, Y - 7, 14.8, 11, 2); c.stroke(); c.restore(); c.lineWidth = .5; c.strokeStyle = 'rgba(255,250,225,.75)'; c.beginPath(); c.roundRect(x - 8.1, Y - 7.7, 16.2, 12.4, 2.4); c.stroke(); line(c, [[x - 6.4, Y - 1.4], [x + 1, Y - 1.4]], '#5a3a10', 1.9); line(c, [[x - 6.4, Y - 1.8], [x + .8, Y - 1.8]], '#f0d080', .9); }
   // ecusonul
-  const y = H * .24; c.save(); drop(c, 2.6, 1.3, .7); paint(c, oval(50, y, 17.6, 17.6), '#5a3a10'); c.restore(); paint(c, oval(50, y, 17.6, 17.6), metal(c, 36, y - 16, 64, y + 16)); c.save(); c.beginPath(); c.arc(50, y, 15, 0, TAU); c.fillStyle = '#e8d8b4'; c.fill(); c.clip(); c.save(); c.translate(48, y + 45); c.scale(1.02, 1.02); human(c, { ...look, weapon: 'none' }, { t: 1, mv: false, up: false, atk: 0 }); c.restore(); const s = c.createRadialGradient(48, y - 4, 7, 50, y, 16); s.addColorStop(0, 'rgba(255,240,210,.12)'); s.addColorStop(1, 'rgba(40,16,4,.62)'); paint(c, oval(50, y, 15, 15), s); c.restore();
+  const y = H * .24; c.save(); drop(c, 2.6, 1.3, .7); paint(c, oval(50, y, 17.6, 17.6), '#5a3a10'); c.restore(); paint(c, oval(50, y, 17.6, 17.6), metal(c, 36, y - 16, 64, y + 16)); c.save(); c.beginPath(); c.arc(50, y, 15, 0, TAU); c.fillStyle = '#a89a80'; c.fill(); c.clip(); c.save(); c.translate(47.4, y + 127); c.scale(2.3, 2.3); if (D3.on()) { D3.begin(); const q = D3.add(8, .35, 1, () => D3.man({ ...look, weapon: 'none' }, { t: 1, mv: false, atk: 0 })); D3.end(); D3.put(c, q, 0, 0); } else human(c, { ...look, weapon: 'none' }, { t: 1, mv: false, up: false, atk: 0 }); c.restore(); const s = c.createRadialGradient(48, y - 4, 7, 50, y, 16); s.addColorStop(0, 'rgba(255,240,210,.12)'); s.addColorStop(1, 'rgba(40,16,4,.62)'); paint(c, oval(50, y, 15, 15), s); c.restore();
   for (const q of [8, 92]) rivet(c, q, H - 8, 2);
 }
 // interiorul unei jumătăți: ramă de piele, fermoar metalic, căptușeală țesută
@@ -165,12 +161,13 @@ const BAG = { up: false, i: 0, timer: 0, sig: '' };
 function initBag() { // pornit de game.js, când totul e încărcat
 $('bag').innerHTML = `<div id="bagtabs" role="group" aria-label="Player"></div><div class="book" id="book" role="dialog" aria-modal="true" aria-label="Backpack" tabindex="-1">
 <div class="pg right"><canvas class="gut" id="gut1"></canvas><h2>For battle</h2><p id="bagatk"></p><canvas class="mess" id="mess1"></canvas><div class="its" id="its1"></div></div>
-<div class="leaf"><canvas id="bagcover"></canvas><div class="pg left"><canvas class="gut" id="gut0"></canvas><h2>Healing</h2><p class="bar"><i id="baghp"></i><b id="baghpt"></b></p><canvas class="mess" id="mess0"></canvas><div class="its" id="its0"></div></div></div></div><button class="big" id="bagx">Close</button>`;
+<div class="leaf"><canvas id="bagcover"></canvas><div class="pg left"><canvas class="gut" id="gut0"></canvas><h2>Healing</h2><p class="bar"><i id="baghp"></i><b id="baghpt"></b></p><button id="torch"><canvas></canvas><span><b>Flashlight</b><em></em></span></button><div class="its" id="its0"></div></div></div></div><button class="big" id="bagx">Close</button>`;
 ITEMS.forEach((t, i) => {
   const b = document.createElement('button'); b.id = 'it' + i; b.innerHTML = `<canvas></canvas><span><b>${t.name}</b><strong></strong><small>${t.text}</small><em></em></span>`; $(i < 4 ? 'its0' : 'its1').append(b);
   b.onclick = () => tapItem(i);
 });
-{ const c = $('bagicon').getContext('2d'); c.translate(34, 70); c.scale(1.6, 1.6); c.translate(0, 13.5); c.scale(1.25, 1.25); wornBag(c, { bag: '#ffcf6a' }, 2); }
+{ const c = $('bagicon').getContext('2d'); c.translate(34, 70); c.scale(1.6, 1.6); c.translate(0, 13.5); c.scale(1.25, 1.25); lit(() => bagIcon(c, { bag: '#c9973c' })); }
+$('torch').onclick = () => { const p = bagger(); if (!BAG.up || early()) return; if (guest()) lampKey(); else toggleLamp(p); drawBag(); };
 $('bagx').onclick = () => { if (!early()) closeBag(); }; $('bbag').onclick = () => { wake(); openBag(0); }; $('bag').addEventListener('pointerdown', e => { if (e.target === $('bag')) closeBag(); });
 }
 const early = () => performance.now() - BAG.at < 450; // atingerea care a deschis cartea nu apasă și ce apare sub deget
@@ -193,11 +190,12 @@ function tapItem(i) {
   if (i < 4) { go(); drawBag(); } else closeBag(go); // obiectele de luptă închid cartea, ca să vezi ce fac
 }
 function drawBag() {
-  const p = bagger(); if (p.down) return shutBag(); const why = ITEMS.map((_, i) => blocked(p, i)), atk = Math.round(as(p, power)), sig = [BAG.i, Math.ceil(p.hp), p.max, atk, p.bag, why, vw, vh].join(); if (sig === BAG.sig) return; BAG.sig = sig;
+  const p = bagger(); if (p.down) return shutBag(); const why = ITEMS.map((_, i) => blocked(p, i)), atk = Math.round(as(p, power)), sig = [BAG.i, Math.ceil(p.hp), p.max, atk, p.bag, why, vw, vh, p.lamp].join(); if (sig === BAG.sig) return; BAG.sig = sig;
   $('baghp').style.width = p.hp / p.max * 100 + '%'; $('baghpt').textContent = `${Math.ceil(p.hp)} / ${p.max}`; $('bagatk').textContent = `${p.h.name}: attack ${atk}`;
   ITEMS.forEach((_, i) => { const b = $('it' + i); b.setAttribute('aria-disabled', !!why[i]); b.classList.toggle('none', !p.bag[i]); b.querySelector('em').textContent = why[i] || 'Use'; b.querySelector('strong').textContent = '×' + p.bag[i];  });
+  { const b = $('torch'), k = [p.lamp, vw, vh].join(); b.setAttribute('aria-pressed', !!p.lamp); b.querySelector('em').textContent = p.lamp ? 'On' : 'Off'; requestAnimationFrame(() => { if (b.sig !== k) { b.sig = k; drawTorch(b.firstChild, p.lamp); } }); }
   const L = $('bagtabs'); L.hidden = !duo(); if (duo()) L.replaceChildren(...G.ps.map((q, i) => { const b = document.createElement('button'); b.className = 'tag'; b.style.setProperty('--c', TINT[i]); b.textContent = `Player ${i + 1}: ${q.h.name}`; b.disabled = q.down; b.setAttribute('aria-pressed', i === BAG.i); b.onclick = () => { BAG.i = i; drawCover($('bagcover'), q.h.look); drawBag(); SFX.zip(); }; return b; }));
-  const size = [vw, vh, duo()].join(); if (BAG.size !== size) { BAG.size = size; for (const s of [0, 1]) { drawInside($('gut' + s), s); drawMess($('mess' + s), s); } }
+  const size = [vw, vh, duo()].join(); if (BAG.size !== size) { BAG.size = size; for (const s of [0, 1]) drawInside($('gut' + s), s); drawMess($('mess1'), 1); $('torch').sig = ''; }
   ITEMS.forEach((_, i) => { const cv = $('it' + i).firstChild, s = [p.bag[i], vw, vh, duo()].join(); if (cv.sig !== s) { cv.sig = s; drawPocket(cv, i, p.bag[i]); } });
 }
 // true dacă tasta a fost pentru rucsac

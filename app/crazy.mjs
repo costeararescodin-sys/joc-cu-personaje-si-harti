@@ -16,5 +16,5 @@ let h = read('www/index.html');
 h = swap(h, '<link rel="stylesheet" href="fonts.css">', '<!-- Fonts: Alegreya Sans, Grenze Gotisch (SIL Open Font License 1.1) --><script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>');
 h = swap(h, '<link rel="stylesheet" href="app.css">', `<style>${css}</style>`);
 h = swap(h, '<script src="capacitor.js"></script><script src="preferences.js"></script><script src="app.js"></script>',
-  '<div id="loading">Emberwild</div><div id="adwait" hidden></div><div id="tip" hidden></div>\n' + ['art', 'world', 'music', 'net', 'bag', 'game'].map(f => `<script type="text/game">${safe(`www/${f}.js`)}</script>`).join('\n') + `\n<script>window.ADS = ${ads};\n${safe('app/crazy.js')}</script>`);
+  '<div id="loading">Emberwild</div><div id="adwait" hidden></div><div id="tip" hidden></div>\n' + ['art', 'world', 'music', 'net', 'bag', 'real', 'model', 'light', 'game'].map(f => `<script type="text/game">${safe(`www/${f}.js`)}</script>`).join('\n') + `\n<script>window.ADS = ${ads};\n${safe('app/crazy.js')}</script>`);
 mkdirSync(out, { recursive: true }); writeFileSync(join(out, 'index.html'), h); console.log(join(out, 'index.html'), Math.round(h.length / 1024) + ' KB', ads ? 'with ads' : 'no ads');
