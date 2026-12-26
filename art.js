@@ -45,7 +45,7 @@ function human(c, o, s) {
     box(c, -8 + w * 3, -14, 7, 12 - Math.max(0, w) * 3, 3, o.pants); box(c, 1 - w * 3, -14, 7, 12 - Math.max(0, -w) * 3, 3, o.pants);
   }
   box(c, -9 + w * 4, -6 - Math.max(0, w) * 4, 9, 6, 3, o.boot); box(c, 1 - w * 4, -6 - Math.max(0, -w) * 4, 9, 6, 3, o.boot);
-  c.save(); c.translate(0, -bob);
+  c.save(); c.translate(0, -bob); if (o.bag && !s.up) wornBag(c, o, 0);
   if (o.skirt || o.robe) {
     c.fillStyle = hue(o.skirt || o.robe); c.beginPath(); c.moveTo(-8, -20); c.quadraticCurveTo(-13, -10, -14 + w, -3); c.quadraticCurveTo(0, 1, 14 + w, -3); c.quadraticCurveTo(12, -10, 8, -20); c.fill();
     if (o.skirt) { poly(c, [[-5, -19], [5, -19], [7 + w, -2], [-7 + w, -2]], o.pants); for (let i = 0; i < 3; i++) box(c, -4 + w * .5, -16 + i * 5, 8, 1.6, 0, '#ffd98a'); }
@@ -60,6 +60,7 @@ function human(c, o, s) {
   if (o.scales) for (let y = 0; y < 3; y++) for (let x = -1; x < 2; x++) ell(c, x * 5 + (y % 2) * 2 - 1, -29 + y * 5, 2.4, 2, o.scales);
   c.fillStyle = 'rgba(30,5,20,.16)'; c.beginPath(); c.roundRect(-9.5, -33, 5, 19, 5); c.fill();
   if (o.belt) box(c, -10, -18, 20, 4.2, 2, o.belt);
+  if (o.bag) wornBag(c, o, s.up ? 2 : 1);
   // cap
   if (o.style === 'long') { const f = w * 1.5; curve(c, [-7, -44, -17 - f, -32, -13 - f, -16], o.hair, 8); curve(c, [7, -44, 13 - f, -34, 11 - f, -24], o.hair, 6); }
   if (o.horns) { curve(c, [-7, -52, -17, -56, -13, -66], o.horns, 4.5); curve(c, [7, -52, 17, -56, 13, -66], o.horns, 4.5); }
